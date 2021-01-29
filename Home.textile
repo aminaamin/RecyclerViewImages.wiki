@@ -1,0 +1,20 @@
+Welcome to the RecyclerViewImages wiki!
+****************************************
+
+**Sending Data From One Activity to other Activity**
+
+
+
+1- Sending Data From Adapter Item Click Listener: 
+                                                  YourIncidents item= yourIncidents.get(position);
+                                                  item.setIncident_type("IN PROGRESS");
+                                                  Intent intent=new Intent(context, Incident_Item_Detail_Activity.class);
+                                                  Gson gson = new Gson();
+                                                  String myJson = gson.toJson(item);
+                                                  intent.putExtra("myjson", myJson);
+                                                  context.startActivity(intent);
+
+2- Receiving Data In Activity :  
+                                                    Gson gson = new Gson();
+                                                    YourIncidents ob = gson.fromJson(getIntent().getStringExtra("myjson"), YourIncidents.class);
+                                                    incident_id_update.setText("Updating Inc  " + ob.getIncident_id());
